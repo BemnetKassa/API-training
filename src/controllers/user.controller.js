@@ -1,13 +1,13 @@
-const userService = require('../services/user.service');
+import { getAllUsers, createUser as createUserService } from '../services/user.service.js';
 
-exports.getUsers = async (req, res) => {
-  const users = await userService.getAllUsers();
+export const getUsers = async (req, res) => {
+  const users = await getAllUsers();
   res.json(users);
 };
 
-exports.createUser = async (req, res) => {
+export const createUser = async (req, res) => {
   try {
-    const newUser = await userService.createUser(req.body);
+    const newUser = await createUserService(req.body);
     res.status(201).json(newUser);
   } catch (err) {
     res.status(400).json({ error: err.message });

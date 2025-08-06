@@ -1,5 +1,5 @@
-const prisma = require('../models/prisma');
+import prisma from '../models/prisma.js';
 
-exports.getAllUsers = () => prisma.user.findMany();
+export const getAllUsers = () => prisma.user.findMany();
 
-exports.createUser = (data) => prisma.user.create({ data });
+export const createUser = (data) => prisma.user.create({ data });

@@ -15,7 +15,34 @@ datasource db {
 }
 
 model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  isAdmin   Boolean  @default(false)
+  posts     Blog[]   @relation("authorPosts")
+  createdAt DateTime @default(now())
+}
+
+model Category {
   id    Int    @id @default(autoincrement())
-  name  String
-  email String @unique
+  name  String @unique
+  slug  String @unique
+  posts Blog[]
+}
+
+model Blog {
+  id         Int       @id @default(autoincrement())
+  title      String
+  slug       String    @unique
+  content    String    @db.Text
+  excerpt    String?
+  imageUrl   String?   // path or URL to image
+  published  Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  author     User?     @relation("authorPosts", fields: [authorId], references: [id])
+  authorId   Int?
+  category   Category? @relation(fields: [categoryId], references: [id])
+  categoryId Int?
 }
